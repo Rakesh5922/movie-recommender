@@ -29,6 +29,7 @@ faiss_index.bin
 
 
 
+
 # Large model files — host these elsewhere
 phase2/data/faiss_index.bin
 phase2/data/tfidf_normalized.npy
