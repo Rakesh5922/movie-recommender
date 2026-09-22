@@ -4,3 +4,11 @@ numpy>=1.26.4
 scikit-learn>=1.4.2
 pillow>=11.0.0
 gdown
+
+streamlit
+pandas
+numpy
+scikit-learn
+requests
+gdown
+faiss-cpu
