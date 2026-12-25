@@ -48,10 +48,21 @@ st.markdown(f"""
         font-family: 'Outfit', sans-serif;
     }}
 
-    /* Sidebar Glassmorphism */
+    /* Sidebar Glassmorphism & Crisp White Text */
     section[data-testid="stSidebar"] {{
-        background: linear-gradient(180deg, rgba(15, 20, 32, 0.95) 0%, rgba(10, 13, 20, 0.98) 100%) !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+        background: linear-gradient(180deg, rgba(15, 20, 32, 0.96) 0%, rgba(10, 13, 20, 0.99) 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }}
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"],
+    section[data-testid="stSidebar"] div[data-testid="stTickBarMin"],
+    section[data-testid="stSidebar"] div[data-testid="stTickBarMax"] {{
+        color: #FFFFFF !important;
     }}
 
     /* 2. Text Formatting */
@@ -60,8 +71,18 @@ st.markdown(f"""
     section[data-testid="stMain"] h3,
     section[data-testid="stMain"] p,
     section[data-testid="stMain"] span,
-    section[data-testid="stMain"] label {{
-        color: #F8FAFC !important;
+    section[data-testid="stMain"] label,
+    section[data-testid="stMain"] small,
+    section[data-testid="stMain"] div[data-testid="stCaptionContainer"],
+    section[data-testid="stMain"] div[data-testid="stCaptionContainer"] * {{
+        color: #FFFFFF !important;
+    }}
+
+    .movie-card-rating {{
+        color: #FFFFFF !important;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 4px;
     }}
 
     div[data-baseweb="select"] *,
@@ -150,12 +171,13 @@ st.markdown(f"""
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 10px;
         padding: 8px 12px;
         margin-bottom: 8px;
         font-size: 0.88rem;
+        color: #FFFFFF !important;
     }}
 
     /* 3. Individual Recommendation Card Styling */
@@ -513,7 +535,7 @@ st.markdown("""
 with st.sidebar:
     st.header("🎛️ Search Settings")
     n_recs = st.slider("Recommendations Count", 5, 20, 10)
-    year_range = st.slider("Year Range", 1900, 2024, (1990, 2024))
+    year_range = st.slider("Year Range", 1960, 2024, (1960, 2024))
     min_votes = st.slider("Quality Threshold (Min Votes)", 0, 5000, 500)
 
     st.write("---")
@@ -604,7 +626,7 @@ if active_target:
                         elif 'vote_average' in mv and pd.notna(mv['vote_average']):
                             rating_txt = f"⭐ {float(mv['vote_average']):.1f}/10"
                         if rating_txt:
-                            st.caption(rating_txt)
+                            st.markdown(f"<div class='movie-card-rating'>{rating_txt}</div>", unsafe_allow_html=True)
 
                         if 'similarity' in mv:
                             score = mv.get('final_score', mv['similarity'])
