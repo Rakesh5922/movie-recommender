@@ -9,7 +9,7 @@
 > TMDB 5000 dataset — deployed as a live interactive web app!
 
 ##  Live Demo
-(https://movie-recommender-nngwuk6maziystb4wgrkny.streamlit.app)**
+[CineMatch Live App](https://movie-recommender-nngwuk6maziystb4wgrkny.streamlit.app)
 
 ## 📸 Screenshots
 

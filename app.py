@@ -6,7 +6,6 @@ import ast
 import requests
 import os
 import re
-import gdown
 import base64
 
 st.set_page_config(
@@ -145,6 +144,7 @@ def ensure_file_exists(local_path, gdrive_key, alternative_paths=[]):
     if file_id:
         os.makedirs(os.path.dirname(local_path), exist_ok=True)
         try:
+            import gdown
             with st.spinner(f"Downloading required dataset ({os.path.basename(local_path)})..."):
                 gdown.download(id=file_id, output=local_path, quiet=False)
             if os.path.exists(local_path):
@@ -448,7 +448,7 @@ if active_target:
                     source_poster = poster_p1(src['title'], yr)
                 
                 st.markdown("<div class='searched-poster-container'>", unsafe_allow_html=True)
-                st.image(source_poster, use_container_width=True)
+                st.image(source_poster, width="stretch")
                 st.markdown("</div>", unsafe_allow_html=True)
 
             with sc2:
@@ -467,7 +467,7 @@ if active_target:
             for i, (_, mv) in enumerate(res.iterrows()):
                 with cols[i % 5]:
                     with st.container(border=True):
-                        st.image(mv.get('poster', PLACEHOLDER), use_container_width=True)
+                        st.image(mv.get('poster', PLACEHOLDER), width="stretch")
                         st.markdown(f"<div class='movie-card-title'>{mv['title']}</div>", unsafe_allow_html=True)
                         
                         if 'weighted_rating' in mv and pd.notna(mv['weighted_rating']):
