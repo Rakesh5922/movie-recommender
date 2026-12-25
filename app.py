@@ -33,46 +33,146 @@ else:
 
 st.markdown(f"""
 <style>
-    /* 1. Dark Background */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+    /* 1. Cinematic Dark Background */
     .stApp {{
-        background: linear-gradient(rgba(14, 17, 23, 0.88), rgba(14, 17, 23, 0.95)), 
+        background: radial-gradient(circle at top right, rgba(229, 9, 20, 0.14), transparent 45%),
+                    radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.10), transparent 45%),
+                    linear-gradient(rgba(10, 14, 22, 0.88), rgba(10, 14, 22, 0.96)),
                     url('{bg_url}');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         background-attachment: fixed;
+        font-family: 'Outfit', sans-serif;
+    }}
+
+    /* Sidebar Glassmorphism */
+    section[data-testid="stSidebar"] {{
+        background: linear-gradient(180deg, rgba(15, 20, 32, 0.95) 0%, rgba(10, 13, 20, 0.98) 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
     }}
 
     /* 2. Text Formatting */
-    section[data-testid="stMain"] h1, 
-    section[data-testid="stMain"] h2, 
-    section[data-testid="stMain"] h3, 
-    section[data-testid="stMain"] p, 
-    section[data-testid="stMain"] span, 
+    section[data-testid="stMain"] h1,
+    section[data-testid="stMain"] h2,
+    section[data-testid="stMain"] h3,
+    section[data-testid="stMain"] p,
+    section[data-testid="stMain"] span,
     section[data-testid="stMain"] label {{
-        color: #FFFFFF !important;
+        color: #F8FAFC !important;
     }}
 
-    div[data-baseweb="select"] *, 
+    div[data-baseweb="select"] *,
     div[data-baseweb="input"] input,
     div[role="option"] {{
-        color: #000000 !important;
+        color: #0F172A !important;
+    }}
+
+    /* Hero Banner */
+    .hero-banner {{
+        background: linear-gradient(135deg, rgba(229, 9, 20, 0.18) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(22, 27, 34, 0.85) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }}
+    .hero-title {{
+        font-size: 2.4rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #FFFFFF 0%, #FFB703 55%, #FF4B4B 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0;
+        line-height: 1.15;
+    }}
+    .hero-subtitle {{
+        color: #CBD5E1 !important;
+        font-size: 1rem;
+        margin-top: 6px;
+        margin-bottom: 0;
+    }}
+
+    /* Primary Button Gradient */
+    div.stButton > button[kind="primary"] {{
+        background: linear-gradient(90deg, #E50914 0%, #F59E0B 100%) !important;
+        border: none !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        padding: 0.55rem 1.6rem !important;
+        border-radius: 10px !important;
+        box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4) !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+    }}
+    div.stButton > button[kind="primary"]:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5) !important;
+    }}
+
+    /* Genre & Status Pills */
+    .genre-pill {{
+        display: inline-block;
+        background: rgba(255, 183, 3, 0.15);
+        border: 1px solid rgba(255, 183, 3, 0.45);
+        color: #FFD166 !important;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin: 3px 6px 3px 0;
+    }}
+    .rating-badge {{
+        display: inline-block;
+        background: linear-gradient(90deg, rgba(229, 9, 20, 0.25), rgba(245, 158, 11, 0.25));
+        border: 1px solid rgba(255, 183, 3, 0.5);
+        color: #FFFFFF !important;
+        padding: 5px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+    }}
+    .match-badge {{
+        display: inline-block;
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #6EE7B7 !important;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-top: 4px;
+    }}
+    .status-pill {{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        font-size: 0.88rem;
     }}
 
     /* 3. Individual Recommendation Card Styling */
     div[data-testid="stVerticalBlockBorderWrapper"] {{
-        background-color: rgba(22, 27, 34, 0.85) !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
-        border-radius: 12px !important;
+        background: linear-gradient(180deg, rgba(24, 31, 46, 0.88) 0%, rgba(15, 20, 30, 0.94) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-radius: 14px !important;
         padding: 10px !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
-        backdrop-filter: blur(8px) !important;
-        transition: transform 0.2s ease, border-color 0.2s ease;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+        backdrop-filter: blur(10px) !important;
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }}
 
     div[data-testid="stVerticalBlockBorderWrapper"]:hover {{
-        transform: translateY(-4px);
-        border-color: rgba(255, 255, 255, 0.5) !important;
+        transform: translateY(-5px);
+        border-color: rgba(255, 183, 3, 0.65) !important;
+        box-shadow: 0 12px 28px rgba(229, 9, 20, 0.22) !important;
     }}
 
     /* Individual Card Poster Standard 2:3 Ratio */
@@ -80,7 +180,7 @@ st.markdown(f"""
         width: 100% !important;
         aspect-ratio: 2 / 3 !important;
         object-fit: cover !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
     }}
 
     /* Fixed height title box for uniform alignment */
@@ -91,19 +191,29 @@ st.markdown(f"""
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
-        font-weight: 600;
+        font-weight: 700;
         margin-top: 8px;
-        margin-bottom: 2px;
-        font-size: 0.92rem;
+        margin-bottom: 4px;
+        font-size: 0.94rem;
         line-height: 1.2;
-        color: #FFFFFF !important;
+        color: #F8FAFC !important;
     }}
 
-    /* 4. Searched Movie Section Styling (20% Larger Poster Display) */
+    /* 4. Searched Movie Section Styling */
     .searched-poster-container img {{
-        border-radius: 12px !important;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.7) !important;
-        border: 1px solid rgba(255,255,255,0.25) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75) !important;
+        border: 1px solid rgba(255, 183, 3, 0.35) !important;
+    }}
+    .overview-box {{
+        background: rgba(255, 255, 255, 0.04);
+        border-left: 3px solid #F59E0B;
+        padding: 12px 16px;
+        border-radius: 0 10px 10px 0;
+        color: #E2E8F0 !important;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        margin-top: 12px;
     }}
 </style>
 """, unsafe_allow_html=True)
@@ -111,8 +221,8 @@ st.markdown(f"""
 GDRIVE_FILES = {
     "phase1_csv": "156oCPFhOYvGYb8uFiZ66iipS6leJGlY1",
     "phase2_csv": "1ymrSogLEUqSa16NH4fhMrt-bcDCXb1XQ",
-    "faiss_index": "1yUztgHSCulhwnNVeQ0nJ6MO63xRGVd3s",
-    "tfidf_npy": "101-quvE8Eqgx-JiqpHQ-F6EXQ-HANE-i"
+    "faiss_index": "1uHdkFkK6x77XhpnF0nlldC-AFYBx-IzX",
+    "tfidf_npy": "1e2QAOXKhQ09U9E2HJgejcKLqv-sFH1So"
 }
 
 P1_LOCAL_PATH = "data/phase1.csv"
@@ -393,18 +503,25 @@ all_titles = sorted(title_map.values(), key=lambda x: x.lower())
 # ============================================================
 # UI BUILDER
 # ============================================================
-st.title("🎬 CineMatch - Fast Movie Recommender")
+st.markdown("""
+<div class="hero-banner">
+    <h1 class="hero-title">🎬 CineMatch — Neural Movie Recommender</h1>
+    <p class="hero-subtitle">Discover your next favorite film using TF-IDF embeddings, FAISS vector search &amp; weighted ratings.</p>
+</div>
+""", unsafe_allow_html=True)
 
 with st.sidebar:
-    st.header("Search Settings")
+    st.header("🎛️ Search Settings")
     n_recs = st.slider("Recommendations Count", 5, 20, 10)
     year_range = st.slider("Year Range", 1900, 2024, (1990, 2024))
     min_votes = st.slider("Quality Threshold (Min Votes)", 0, 5000, 500)
 
     st.write("---")
-    st.write("### Engine Status")
-    st.write(f"Phase 1 (Cosine): {'🟢 Online' if ok1 else '🔴 Offline'}")
-    st.write(f"Phase 2 (FAISS): {'🟢 Online' if ok2 and ok_faiss else '🔴 Offline'}")
+    st.write("### ⚡ Engine Status")
+    p1_badge = "🟢 Online" if ok1 else "🔴 Offline"
+    p2_badge = "🟢 Online" if ok2 and ok_faiss else "🔴 Offline"
+    st.markdown(f"<div class='status-pill'><span>Phase 1 (Cosine)</span><span>{p1_badge}</span></div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='status-pill'><span>Phase 2 (FAISS)</span><span>{p2_badge}</span></div>", unsafe_allow_html=True)
 
 selected = st.selectbox("Search for a movie:", [""] + all_titles)
 btn = st.button("Search", type="primary")
@@ -454,10 +571,21 @@ if active_target:
             with sc2:
                 st.write(f"## {src['title']}")
                 rating = src.get('weighted_rating', src.get('vote_average', 'N/A'))
-                st.write(f"**Rating:** ⭐ {rating}/10")
+                year_val = ""
+                if 'release_date' in src and pd.notna(src['release_date']):
+                    year_val = f" &nbsp;|&nbsp; 📅 {str(src['release_date'])[:4]}"
+                elif 'release_year' in src and pd.notna(src['release_year']):
+                    year_val = f" &nbsp;|&nbsp; 📅 {int(src['release_year'])}"
+                st.markdown(f"<div class='rating-badge'>⭐ {rating} / 10{year_val}</div>", unsafe_allow_html=True)
+
                 genres = src.get('genres_list', src.get('genres', []))
                 if genres:
-                    st.write(f"**Genres:** {', '.join([str(g) for g in genres[:6]])}")
+                    pills_html = "".join([f"<span class='genre-pill'>{str(g)}</span>" for g in genres[:6]])
+                    st.markdown(f"<div>{pills_html}</div>", unsafe_allow_html=True)
+
+                overview = src.get('overview', '')
+                if pd.notna(overview) and str(overview).strip():
+                    st.markdown(f"<div class='overview-box'>{str(overview)}</div>", unsafe_allow_html=True)
 
             st.write("---")
             st.subheader(f"Recommended Movies ({len(res)})")
@@ -469,12 +597,15 @@ if active_target:
                     with st.container(border=True):
                         st.image(mv.get('poster', PLACEHOLDER), width="stretch")
                         st.markdown(f"<div class='movie-card-title'>{mv['title']}</div>", unsafe_allow_html=True)
-                        
+
+                        rating_txt = ""
                         if 'weighted_rating' in mv and pd.notna(mv['weighted_rating']):
-                            st.caption(f"⭐ {float(mv['weighted_rating']):.1f}/10")
+                            rating_txt = f"⭐ {float(mv['weighted_rating']):.1f}/10"
                         elif 'vote_average' in mv and pd.notna(mv['vote_average']):
-                            st.caption(f"⭐ {float(mv['vote_average']):.1f}/10")
-                        
+                            rating_txt = f"⭐ {float(mv['vote_average']):.1f}/10"
+                        if rating_txt:
+                            st.caption(rating_txt)
+
                         if 'similarity' in mv:
                             score = mv.get('final_score', mv['similarity'])
-                            st.caption(f"Match: {float(score):.0%}")
+                            st.markdown(f"<span class='match-badge'>🎯 {float(score):.0%} Match</span>", unsafe_allow_html=True)

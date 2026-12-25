@@ -19,11 +19,10 @@ __pycache__/
 # Posters
 posters/
 
+# Large model files (root faiss_index.bin and tfidf_normalized.npy are tracked for deployment)
 TMDB_movie_dataset_v11.csv
-tfidf_normalized.npy
 tfidf_sparse.npz
 svd_model.pkl
-faiss_index.bin
 
 
 
